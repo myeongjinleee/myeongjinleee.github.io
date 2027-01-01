@@ -58,6 +58,21 @@
     }
   }
 
+  // Comparison carousel: swipe, arrows, or the names below it.
+  const slides = document.querySelector('.slides');
+  const tabs = [...document.querySelectorAll('.tabs button')];
+  const current = () => Math.round(slides.scrollLeft / slides.clientWidth);
+  const go = i => slides.scrollTo({
+    left: (i + tabs.length) % tabs.length * slides.clientWidth,
+    behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth',
+  });
+  const mark = () => tabs.forEach((t, i) => i === current() ? t.setAttribute('aria-current', 'true') : t.removeAttribute('aria-current'));
+  tabs.forEach((t, i) => t.onclick = () => go(i));
+  document.querySelector('.prev').onclick = () => go(current() - 1);
+  document.querySelector('.next').onclick = () => go(current() + 1);
+  slides.onscroll = mark;
+  mark();
+
   const copy = document.getElementById('copy');
   copy.onclick = async () => {
     await navigator.clipboard.writeText(document.getElementById('bibtex').textContent);
