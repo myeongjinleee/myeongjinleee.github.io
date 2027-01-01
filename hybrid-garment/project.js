@@ -37,6 +37,13 @@
   }
   for (const el of document.querySelectorAll('[data-link]')) {
     const url = LINKS[el.dataset.link];
-    if (url) el.querySelector('a').href = url; else el.hidden = true;
+    if (url) el.href = url; else el.hidden = true;
   }
+
+  const copy = document.getElementById('copy');
+  copy.onclick = async () => {
+    await navigator.clipboard.writeText(document.getElementById('bibtex').textContent);
+    copy.textContent = 'Copied!';
+    setTimeout(() => copy.textContent = 'Copy', 1500);
+  };
 }
