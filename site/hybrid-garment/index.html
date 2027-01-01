@@ -14,7 +14,7 @@
 <link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,400..700;1,400..700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400..800&display=swap">
 <link rel="stylesheet" href="project.css">
 
 <script>
@@ -37,49 +37,67 @@ const LINKS = {
 </head>
 <body>
 
-<h1>Hybrid Retrieval-Regression for Motion-Driven <br>Loose-Fitting Garment Animation</h1>
-<p class="center">
-  <a href="/">Myeongjin Lee</a> &nbsp; Emmanuel Ian Libao &nbsp; <a href="https://scholar.google.com/citations?user=AVII4wsAAAAJ">Sung-Hee Lee</a><br>
-  KAIST<br>
-  <i>Pacific Graphics 2025 (Conference Track)</i>
-</p>
-<p class="center links">
-  <span>[<a href="https://diglib.eg.org/bitstream/handle/10.2312/pg20251259/pg20251259.pdf">Paper</a>]</span>
-  <span data-if="demo">[<a href="#demo">Video</a>]</span>
-  <span data-link="supplement">[<a>Supplementary</a>]</span>
-  <span data-link="code">[<a>Code</a>]</span>
-  <span>[<a href="#bibtex">BibTeX</a>]</span>
-</p>
+<header class="hero wrap">
+  <p class="eyebrow">Pacific Graphics 2025</p>
+  <h1>Hybrid <span>Retrieval-Regression</span> for <span>Motion-Driven</span> <span>Loose-Fitting</span> Garment Animation</h1>
+  <p class="authors"><a href="/">Myeongjin Lee</a>, Emmanuel Ian Libao, <a href="https://scholar.google.com/citations?user=AVII4wsAAAAJ">Sung-Hee Lee</a></p>
+  <p class="soft">KAIST</p>
+  <p class="soft"><b>Pacific Graphics</b>, Conference Track, 2025</p>
+  <div class="links">
+    <a href="https://diglib.eg.org/bitstream/handle/10.2312/pg20251259/pg20251259.pdf"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 13h8M8 17h5"/></svg>Paper</a>
+    <a href="https://doi.org/10.2312/pg.20251259"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 13a5 5 0 0 0 7.5.5l3-3a5 5 0 0 0-7-7L12 5M14 11a5 5 0 0 0-7.5-.5l-3 3a5 5 0 0 0 7 7L12 19"/></svg>DOI</a>
+    <a href="#demo" data-if="demo"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l14 8-14 8z"/></svg>Video</a>
+    <a data-link="supplement"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8zM14 2v6h6M8 13h8M8 17h5"/></svg>Supplementary</a>
+    <a data-link="code"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6"/></svg>Code</a>
+  </div>
+</header>
 
-<img src="teaser.jpg" width="1895" height="670" alt="A dress, a pleated skirt and an asymmetric skirt animated in three different motions">
+<main class="wrap">
 
-<div id="demo" data-if="demo">
+<section class="teaser">
+  <img src="teaser.jpg" width="1895" height="670" alt="A dress, a pleated skirt and an asymmetric skirt animated in three different motions">
+  <p class="caption">A dress, a pleated skirt and an asymmetric skirt, animated by our method in three motions.</p>
+</section>
+
+<section id="demo" data-if="demo">
   <h2>Video</h2>
   <div data-media="demo" data-note="Main demo video"></div>
-</div>
+</section>
 
-<h2>Abstract</h2>
-<p>We present a hybrid retrieval-regression framework for motion-driven garment animation leveraging a shared discrete codebook. Our method targets the challenge of animating loose-fitting garments, whose dynamic behaviors exhibit high variability and less direct correlation with body motion, making them difficult to handle with conventional example-based approaches that assume tightly coupled motion-garment relationships. To address this, we project both motion and garment animation clips into a shared discrete codebook via Gumbel-Softmax-based quantization, allowing them to be aligned in a semantically consistent space where cross-retrieval can be performed using simple distance metrics. During inference, we adaptively switch between retrieval and regression based on the confidence derived from the codebook probability distribution, allowing the system to remain robust in the presence of ambiguous or unseen motions. We leverage a pre-trained mesh autoencoder to obtain garment latents that preserve local geometric structure, enabling smoother transitions and more geometrically consistent interpolation between retrieved and regressed animation segments efficiently. Experimental results demonstrate that our approach improves the accuracy and plausibility of garment animation for complex garments under diverse motion inputs, while maintaining robustness to unseen scenarios and achieving low simulation error for high-quality garment animation.</p>
+<section class="abstract">
+  <h2>Abstract</h2>
+  <p>We present a hybrid retrieval-regression framework for motion-driven garment animation leveraging a shared discrete codebook. Our method targets the challenge of animating loose-fitting garments, whose dynamic behaviors exhibit high variability and less direct correlation with body motion, making them difficult to handle with conventional example-based approaches that assume tightly coupled motion-garment relationships. To address this, we project both motion and garment animation clips into a shared discrete codebook via Gumbel-Softmax-based quantization, allowing them to be aligned in a semantically consistent space where cross-retrieval can be performed using simple distance metrics. During inference, we adaptively switch between retrieval and regression based on the confidence derived from the codebook probability distribution, allowing the system to remain robust in the presence of ambiguous or unseen motions. We leverage a pre-trained mesh autoencoder to obtain garment latents that preserve local geometric structure, enabling smoother transitions and more geometrically consistent interpolation between retrieved and regressed animation segments efficiently. Experimental results demonstrate that our approach improves the accuracy and plausibility of garment animation for complex garments under diverse motion inputs, while maintaining robustness to unseen scenarios and achieving low simulation error for high-quality garment animation.</p>
+</section>
 
-<h2>Results</h2>
-<div class="three" data-if="dress pleated asymmetric">
-  <div data-if="dress"><div data-media="dress" data-loop data-note="Dress"></div><p class="caption">Dress</p></div>
-  <div data-if="pleated"><div data-media="pleated" data-loop data-note="Pleated Skirt"></div><p class="caption">Pleated skirt</p></div>
-  <div data-if="asymmetric"><div data-media="asymmetric" data-loop data-note="Asymmetric Skirt"></div><p class="caption">Asymmetric skirt</p></div>
-</div>
-<img class="small" src="results.jpg" width="1066" height="1021" alt="Our results above ground truth simulation for three garments">
+<section>
+  <h2>Method</h2>
+  <img src="training.jpg" width="2190" height="650" alt="Training pipeline: a mesh autoencoder compresses the garment, then garment and motion encoders map to a shared discrete codebook">
+  <p class="caption">Motion and garment clips are encoded into a shared codebook. At inference, we retrieve a garment clip when the code distribution has low entropy, and regress it otherwise.</p>
+</section>
 
-<h2>Comparison</h2>
-<div data-if="comparison"><div data-media="comparison" data-note="Ground truth / VirtualBones / ours"></div></div>
-<img class="mid" src="comparison.jpg" width="1262" height="728" alt="Ground truth, VirtualBones and our result with per-vertex error heatmaps">
-<p class="caption">GT: ground truth, VB: VirtualBones [Pan et al. 2022]. Our RMSE is over 70% lower on both garments.</p>
+<section>
+  <h2>Results</h2>
+  <div class="three" data-if="dress pleated asymmetric">
+    <div data-if="dress"><div data-media="dress" data-loop data-note="Dress"></div><p class="caption">Dress</p></div>
+    <div data-if="pleated"><div data-media="pleated" data-loop data-note="Pleated Skirt"></div><p class="caption">Pleated skirt</p></div>
+    <div data-if="asymmetric"><div data-media="asymmetric" data-loop data-note="Asymmetric Skirt"></div><p class="caption">Asymmetric skirt</p></div>
+  </div>
+  <img class="small" src="results.jpg" width="1066" height="1021" alt="Our results above ground truth simulation for three garments">
+  <p class="caption">Our results (top) and ground truth simulation (bottom).</p>
+</section>
 
-<h2>Method</h2>
-<img src="training.jpg" width="2190" height="650" alt="Training pipeline: a mesh autoencoder compresses the garment, then garment and motion encoders map to a shared discrete codebook">
-<p class="caption">Motion and garment clips share one codebook, so a motion can be used to look up cloth.</p>
+<section>
+  <h2>Comparison</h2>
+  <div class="gap" data-if="comparison"><div data-media="comparison" data-note="Ground truth / VirtualBones / ours"></div></div>
+  <img class="mid" src="comparison.jpg" width="1262" height="728" alt="Ground truth, VirtualBones and our result with per-vertex error heatmaps">
+  <p class="caption">GT: ground truth, VB: VirtualBones [Pan et al. 2022]. Our RMSE is over 70% lower on both garments.</p>
+</section>
 
-<h2>BibTeX</h2>
-<pre id="bibtex">@inproceedings{lee2025hybrid,
+<section>
+  <h2>BibTeX</h2>
+  <div class="bib">
+    <button type="button" id="copy">Copy</button>
+    <pre id="bibtex">@inproceedings{lee2025hybrid,
   title     = {Hybrid Retrieval-Regression for Motion-Driven
                Loose-Fitting Garment Animation},
   author    = {Lee, Myeongjin and Libao, Emmanuel Ian and Lee, Sung-Hee},
@@ -88,8 +106,15 @@ const LINKS = {
   year      = {2025},
   doi       = {10.2312/pg.20251259}
 }</pre>
+  </div>
+</section>
 
-<p class="ack">This work was supported by Graduate School of Metaverse Convergence support program, IITP, Korea (IITP-2022(2025)-RS-2022-00156435) and CT R&amp;D program, KOCCA, Korea (RS-2025-02307327).</p>
+</main>
+
+<footer class="wrap">
+  <p><a href="/">Myeongjin Lee</a>, KAIST</p>
+  <p>This work was supported by Graduate School of Metaverse Convergence support program, IITP, Korea (IITP-2022(2025)-RS-2022-00156435) and CT R&amp;D program, KOCCA, Korea (RS-2025-02307327).</p>
+</footer>
 
 <script src="project.js"></script>
 </body>
