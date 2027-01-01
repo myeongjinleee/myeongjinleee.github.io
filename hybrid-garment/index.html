@@ -18,16 +18,11 @@
 <link rel="stylesheet" href="project.css">
 
 <script>
-/* ===== ADD VIDEOS AND LINKS HERE =====
-   Paste a YouTube link, or put an .mp4 in the media/ folder and write "media/name.mp4".
-   Anything left as "" is hidden on the public site. On your own computer
-   (localhost) it shows as a dashed box, so you can see what is still missing. */
+/* ===== ADD LINKS HERE =====
+   demo: a YouTube link, or "media/name.mp4". Anything left as "" is hidden on the
+   public site. On your own computer an empty video shows as a dashed box. */
 const MEDIA = {
-  demo:       "",   // main demo video, with sound or captions (YouTube works best)
-  dress:      "",   // short silent loop: Dress
-  pleated:    "",   // short silent loop: Pleated Skirt
-  asymmetric: "",   // short silent loop: Asymmetric Skirt
-  comparison: "",   // side by side: ground truth / VirtualBones / ours
+  demo:       "",   // full demo video
 };
 const LINKS = {
   code:       "",   // GitHub repository
@@ -55,13 +50,35 @@ const LINKS = {
 <main class="wrap">
 
 <section class="teaser">
-  <img src="teaser.jpg" width="1895" height="670" alt="A dress, a pleated skirt and an asymmetric skirt animated in three different motions">
-  <p class="caption">A dress, a pleated skirt and an asymmetric skirt, animated by our method in three motions.</p>
+  <video src="media/dance-skirt.mp4" poster="media/dance-skirt.jpg" width="1440" height="774" muted loop playsinline tabindex="0" title="Click to pause or play" preload="none" aria-label="A dancing ruffled skirt: simulation, VirtualBones and our method side by side"></video>
+  <p class="cols"><span>Simulation (GT)</span><span>VirtualBones</span><b>Ours</b></p>
+  <p class="lead">Driven by body motion alone, our method keeps the folds and ruffles that regression smooths away.</p>
 </section>
 
 <section id="demo" data-if="demo">
   <h2>Video</h2>
-  <div data-media="demo" data-note="Main demo video"></div>
+  <div data-media="demo" data-note="Full demo video"></div>
+</section>
+
+<section>
+  <h2>Wrinkles and Folds</h2>
+  <img src="wrinkles.jpg" width="1920" height="906" alt="One frame of the skirt: the simulation and our result share long folds and sharp ruffles, VirtualBones has a flatter, bumpy surface">
+  <p class="cols"><span>Simulation (GT)</span><span>VirtualBones</span><b>Ours</b></p>
+  <p class="caption">The same frame from each method. Ours follows the long folds across the skirt and the ruffles along the hem.</p>
+  <div class="gap"></div>
+  <video src="media/dance-dress.mp4" poster="media/dance-dress.jpg" width="1440" height="678" muted loop playsinline tabindex="0" title="Click to pause or play" preload="none" aria-label="A dancing short dress: simulation, VirtualBones and our method side by side"></video>
+  <p class="cols"><span>Simulation (GT)</span><span>VirtualBones</span><b>Ours</b></p>
+</section>
+
+<section class="jumps">
+  <h2>Fast Motion</h2>
+  <p class="caption top">A jump throws the cloth far from the body. Shown at half speed.</p>
+  <video src="media/jump-skirt.mp4" poster="media/jump-skirt.jpg" width="1280" height="528" muted loop playsinline tabindex="0" title="Click to pause or play" preload="none" aria-label="Asymmetric skirt during a jump: simulation, HOOD and our method"></video>
+  <p class="cols"><span>Simulation (GT)</span><span>HOOD</span><b>Ours</b></p>
+  <video src="media/jump-pleated.mp4" poster="media/jump-pleated.jpg" width="1280" height="620" muted loop playsinline tabindex="0" title="Click to pause or play" preload="none" aria-label="Pleated skirt during a jump: simulation, HOOD and our method"></video>
+  <p class="cols"><span>Simulation (GT)</span><span>HOOD</span><b>Ours</b></p>
+  <video src="media/jump-dress.mp4" poster="media/jump-dress.jpg" width="1280" height="822" muted loop playsinline tabindex="0" title="Click to pause or play" preload="none" aria-label="Dress during a jump: simulation, HOOD and our method"></video>
+  <p class="cols"><span>Simulation (GT)</span><span>HOOD</span><b>Ours</b></p>
 </section>
 
 <section class="abstract">
@@ -69,28 +86,37 @@ const LINKS = {
   <p>We present a hybrid retrieval-regression framework for motion-driven garment animation leveraging a shared discrete codebook. Our method targets the challenge of animating loose-fitting garments, whose dynamic behaviors exhibit high variability and less direct correlation with body motion, making them difficult to handle with conventional example-based approaches that assume tightly coupled motion-garment relationships. To address this, we project both motion and garment animation clips into a shared discrete codebook via Gumbel-Softmax-based quantization, allowing them to be aligned in a semantically consistent space where cross-retrieval can be performed using simple distance metrics. During inference, we adaptively switch between retrieval and regression based on the confidence derived from the codebook probability distribution, allowing the system to remain robust in the presence of ambiguous or unseen motions. We leverage a pre-trained mesh autoencoder to obtain garment latents that preserve local geometric structure, enabling smoother transitions and more geometrically consistent interpolation between retrieved and regressed animation segments efficiently. Experimental results demonstrate that our approach improves the accuracy and plausibility of garment animation for complex garments under diverse motion inputs, while maintaining robustness to unseen scenarios and achieving low simulation error for high-quality garment animation.</p>
 </section>
 
-<section>
+<section class="method">
   <h2>Method</h2>
-  <img src="training.jpg" width="2190" height="650" alt="Training pipeline: a mesh autoencoder compresses the garment, then garment and motion encoders map to a shared discrete codebook">
-  <p class="caption">Motion and garment clips are encoded into a shared codebook. At inference, we retrieve a garment clip when the code distribution has low entropy, and regress it otherwise.</p>
-</section>
+  <p>The same motion can lead to several plausible cloth shapes. Retrieval reuses simulated clips, so wrinkles stay sharp, but it fails when nothing in the database fits. Regression always gives an answer, but it smooths the wrinkles away. We use both.</p>
 
-<section>
-  <h2>Results</h2>
-  <div class="three" data-if="dress pleated asymmetric">
-    <div data-if="dress"><div data-media="dress" data-loop data-note="Dress"></div><p class="caption">Dress</p></div>
-    <div data-if="pleated"><div data-media="pleated" data-loop data-note="Pleated Skirt"></div><p class="caption">Pleated skirt</p></div>
-    <div data-if="asymmetric"><div data-media="asymmetric" data-loop data-note="Asymmetric Skirt"></div><p class="caption">Asymmetric skirt</p></div>
+  <h3>Training: one codebook for motion and cloth</h3>
+  <img src="training.jpg" width="2000" height="592" alt="Training pipeline: a mesh autoencoder compresses the garment, then garment and motion encoders map to a shared discrete codebook">
+  <ol>
+    <li><b>Compress the garment.</b> A mesh autoencoder turns each garment mesh into a small latent that keeps its local geometry.</li>
+    <li><b>Share one codebook.</b> A motion encoder and a garment encoder map 10-frame windows to the same set of discrete codes.</li>
+    <li><b>Match the pairs.</b> A code matching loss pulls each motion toward the code of its own garment clip, so a motion can be used to search for cloth.</li>
+  </ol>
+
+  <h3>Inference: retrieve when sure, regress when not</h3>
+  <p>The entropy of the predicted code distribution tells us how confident the model is.</p>
+  <div class="two">
+    <p><b>Low entropy: retrieve</b><br>Fetch the closest garment clip from the database, with its wrinkles intact.</p>
+    <p><b>High entropy: regress</b><br>The motion is ambiguous or unseen, so decode the garment directly from the motion code.</p>
   </div>
-  <img class="small" src="results.jpg" width="1066" height="1021" alt="Our results above ground truth simulation for three garments">
-  <p class="caption">Our results (top) and ground truth simulation (bottom).</p>
+  <p>Neighboring windows overlap and are blended in the latent space, which keeps the animation smooth.</p>
 </section>
 
 <section>
-  <h2>Comparison</h2>
-  <div class="gap" data-if="comparison"><div data-media="comparison" data-note="Ground truth / VirtualBones / ours"></div></div>
+  <h2>Accuracy</h2>
   <img class="mid" src="comparison.jpg" width="1262" height="728" alt="Ground truth, VirtualBones and our result with per-vertex error heatmaps">
-  <p class="caption">GT: ground truth, VB: VirtualBones [Pan et al. 2022]. Our RMSE is over 70% lower on both garments.</p>
+  <p class="caption">GT: simulation, VB: VirtualBones [Pan et al. 2022]. Our RMSE is 75% lower on the dress (13.32 to 3.34 mm) and 71% lower on the skirt (20.27 to 5.81 mm).</p>
+</section>
+
+<section>
+  <h2>On the Body</h2>
+  <img src="teaser.jpg" width="1895" height="670" alt="A dress, a pleated skirt and an asymmetric skirt animated in three different motions">
+  <p class="caption">A dress, a pleated skirt and an asymmetric skirt, animated by our method in three motions.</p>
 </section>
 
 <section>

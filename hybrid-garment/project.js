@@ -1,4 +1,4 @@
-// Fills the video slots and link buttons from MEDIA and LINKS in index.html.
+// Fills the demo video and link buttons from MEDIA and LINKS in index.html, and plays the clips.
 {
   // Preview mode: only on your own computer. Add ?public to see what visitors see.
   const preview = ['localhost', '127.0.0.1'].includes(location.hostname) && !location.search.includes('public');
@@ -22,10 +22,6 @@
       el.controls = true;
       el.playsInline = true;
       el.preload = 'metadata';
-      if ('loop' in slot.dataset) {
-        el.muted = el.loop = true;
-        el.autoplay = !matchMedia('(prefers-reduced-motion: reduce)').matches;
-      }
       el.src = src;
     }
     slot.append(el);
@@ -38,6 +34,28 @@
   for (const el of document.querySelectorAll('[data-link]')) {
     const url = LINKS[el.dataset.link];
     if (url) el.href = url; else el.hidden = true;
+  }
+
+  // Clips play while they are on screen; a click, Space or Enter pauses them.
+  // With reduced motion they get normal controls and wait for the reader.
+  const clips = document.querySelectorAll('video[loop]');
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    for (const v of clips) v.controls = true;
+  } else {
+    const stopped = new Set();
+    const seen = new IntersectionObserver(list => {
+      for (const { target: v, isIntersecting } of list) {
+        if (isIntersecting && !stopped.has(v)) v.play().catch(() => {}); else v.pause();
+      }
+    }, { threshold: .25 });
+    for (const v of clips) {
+      const toggle = () => {
+        if (v.paused) { stopped.delete(v); v.play(); } else { stopped.add(v); v.pause(); }
+      };
+      v.onclick = toggle;
+      v.onkeydown = e => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); toggle(); } };
+      seen.observe(v);
+    }
   }
 
   const copy = document.getElementById('copy');
