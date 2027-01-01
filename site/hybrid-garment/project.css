@@ -28,13 +28,26 @@ section:last-of-type{border-bottom:0}
 h2{margin:0 0 20px;font-size:23px;font-weight:800;letter-spacing:-.01em;text-align:center}
 .caption{max-width:820px;margin:13px auto 0;color:var(--muted);font-size:14px;text-align:center}
 .abstract p{max-width:820px;margin:0 auto;text-align:justify}
-.small{max-width:480px;margin:0 auto}
-.mid{max-width:720px;margin:0 auto}
-.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-bottom:28px}
-.three .caption{margin-top:6px}
-.gap{margin-bottom:28px}
+.mid{max-width:760px;margin:0 auto}
+.gap{height:36px}
+.lead{max-width:640px;margin:16px auto 0;font-size:17px;font-weight:500;text-align:center;text-wrap:balance}
+.cols{display:grid;grid-template-columns:repeat(3,1fr);margin-top:8px;color:var(--muted);font-size:14px;text-align:center}
+video+.cols{padding:0 11%}
+video[loop]{cursor:pointer}
+:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.cols b{color:var(--accent)}
+.caption.top{margin:-10px auto 22px}
+.jumps video{max-width:760px;margin:0 auto}
+.jumps .cols{max-width:760px;margin:6px auto 36px}
+.jumps .cols:last-child{margin-bottom:0}
+.method>p,.method h3,.method ol,.two{max-width:820px;margin-left:auto;margin-right:auto}
+h3{margin:30px 0 14px;font-size:17px;font-weight:700}
+.method ol{margin-top:18px;margin-bottom:0;padding-left:20px}
+.method li+li{margin-top:6px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:14px;margin-bottom:14px}
+.two p{padding-top:10px;border-top:2px solid var(--ink)}
 
-video,iframe{display:block;width:100%;border:0;border-radius:8px}
+video,iframe{display:block;width:100%;height:auto;border:0;border-radius:8px;background:#fff}
 iframe{aspect-ratio:16/9}
 .missing{display:grid;place-content:center;text-align:center;aspect-ratio:16/9;padding:8px;border:1px dashed #9aa7ae;border-radius:8px;color:var(--muted);font-size:12px}
 
@@ -50,6 +63,8 @@ footer p+p{margin-top:8px;font-size:12px}
 @media(max-width:600px){
   .hero{padding-top:44px}
   .abstract p{text-align:left}
-  .three{grid-template-columns:minmax(0,1fr)}
+  .two{grid-template-columns:minmax(0,1fr);gap:16px}
+  .cols{font-size:12px}
+  .lead{font-size:15px}
   .bib pre{padding-top:48px}
 }
