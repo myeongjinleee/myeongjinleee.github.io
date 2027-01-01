@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Myeongjin Lee</title>
+<meta name="description" content="Myeongjin Lee is a Ph.D. candidate in computer graphics at KAIST, working on physics-based and neural simulation of garments and cloth.">
+<meta property="og:title" content="Myeongjin Lee">
+<meta property="og:description" content="Ph.D. candidate at KAIST working on physics-based and neural garment simulation.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://myeongjinleee.github.io/">
+<meta property="og:image" content="https://myeongjinleee.github.io/assets/og.jpg">
+<link rel="canonical" href="https://myeongjinleee.github.io/">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,400..700;1,400..700&display=swap">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main>
+
+<section class="intro">
+  <img src="assets/portrait.jpg" width="960" height="1200" alt="Portrait of Myeongjin Lee">
+  <div>
+    <h1>Myeongjin Lee (<span lang="ko">이명진</span>)</h1>
+    <p><b>Email:</b> <a href="mailto:myeongjin.lee@kaist.ac.kr">myeongjin.lee@kaist.ac.kr</a></p>
+    <p>I am a Ph.D. candidate in computer graphics at <a href="https://www.kaist.ac.kr/en/">KAIST</a>, advised by Prof. <a href="https://scholar.google.com/citations?user=AVII4wsAAAAJ">Sung-Hee Lee</a> in the <a href="https://lava.kaist.ac.kr/">Lifelike Avatar &amp; Agent Lab</a>. I work at the intersection of physics-based simulation and neural methods for garments and cloth.</p>
+    <p>My research interests include loose-fitting garment animation, contact and friction modeling, cloth solvers, and 3D garment generation. I also work on robotic garment manipulation, developing generative and visuo-tactile methods for highly deformable clothes.</p>
+    <p><a href="assets/pdf/MJ_cv_2025.pdf">CV</a> / <a href="https://scholar.google.com/citations?user=jdUHlHEAAAAJ">Google Scholar</a> / <a href="https://github.com/myeongjinleee">GitHub</a> / <a href="https://www.linkedin.com/in/myeongjin-lee-849021191">LinkedIn</a></p>
+  </div>
+</section>
+
+<section id="education">
+  <h2>Education</h2>
+  <div class="edu">
+    <img src="assets/kaist.svg" alt="KAIST">
+    <p><b>Ph.D. from KAIST</b><br>Computer Graphics. Advisor: Sung-Hee Lee.<br><small>2023.3 – present</small></p>
+    <img src="assets/kaist.svg" alt="KAIST">
+    <p><b>M.S. from KAIST</b><br>Computer Graphics. Advisor: Sung-Hee Lee.<br><small>2020.9 – 2023.2</small></p>
+    <img src="assets/yonsei.svg" alt="Yonsei University">
+    <p><b>B.S. from Yonsei University</b><br>Industrial Engineering and Atmospheric Science.<br><small>2016.3 – 2020.8</small></p>
+  </div>
+</section>
+
+<section id="publications">
+  <h2>Research</h2>
+  <!-- To add a paper, copy one <article> block. Put a figure from the paper in assets/. -->
+  <div class="papers">
+  <article>
+    <img src="assets/hybrid-garment-2025.jpg" width="1270" height="714" alt="Figure 1 of the paper: skirts and dresses animated from body motion">
+    <div>
+      <h3>Hybrid Retrieval-Regression for Motion-Driven Loose-Fitting Garment Animation</h3>
+      <p class="soft"><b>Myeongjin Lee</b>, Emmanuel Ian Libao, Sung-Hee Lee</p>
+      <p><i>Pacific Graphics <b>2025</b>, Conference Track.</i></p>
+      <p>Animates skirts and dresses from body motion, retrieving a matching clip when confident and falling back to regression when the motion is unfamiliar.</p>
+      <p class="links"><a href="https://doi.org/10.2312/pg.20251259">Paper</a> <a href="hybrid-garment/">Project</a></p>
+    </div>
+  </article>
+  <article>
+    <img src="assets/meshgraphnetrp-2023.jpg" width="1400" height="788" alt="Figure 1 of the paper: simulated cloths following different handle trajectories">
+    <div>
+      <h3>MeshGraphNetRP: Improving Generalization of GNN-based Cloth Simulation</h3>
+      <p class="soft">Emmanuel Ian Libao, <b>Myeongjin Lee</b>, Sumin Kim, Sung-Hee Lee</p>
+      <p><i>ACM SIGGRAPH Conference on Motion, Interaction and Games (MIG) <b>2023</b>.</i></p>
+      <p>A graph neural network that simulates cloth and generalizes to new mesh shapes and handle movements.</p>
+      <p class="links"><a href="https://doi.org/10.1145/3623264.3624441">Paper</a> <a href="https://lava.kaist.ac.kr/?page_id=7246">Project</a> <a href="https://youtu.be/CHZEnEp2ies">Video</a> <a href="https://github.com/iandlibao/meshgraphnet_rp">Code</a></p>
+    </div>
+  </article>
+  <article>
+    <img src="assets/loose-fit-2023.jpg" width="1440" height="736" alt="Figure 2 of the paper: dresses from the low-frequency module, the high-frequency module, and ground truth">
+    <div>
+      <h3>Learning-Based Simulation of Loose-Fit Garments</h3>
+      <p class="soft"><b>Myeongjin Lee</b>, Sung-Hee Lee</p>
+      <p><i>Korea Computer Graphics Society Conference <b>2023</b>.</i></p>
+      <p>Predicts loose garment deformation with two networks in sequence, a low-resolution module followed by a high-resolution one.</p>
+      <p class="links"><a href="https://www.dbpia.co.kr/journal/articleDetail?nodeId=NODE11492766">Paper</a></p>
+    </div>
+  </article>
+  <article>
+    <img src="assets/coem-2023.jpg" width="1124" height="580" alt="Figure 1 of the paper: audio and visual encoders connected by a contrastive mapper">
+    <div>
+      <h3>CoEM: Contrastive Embedding Mapper for Audio-Visual Latents</h3>
+      <p class="soft">Gihun Lee, Kyungchae Lee, Minchan Jeong, <b>Myeongjin Lee</b>, Se-Young Yun, Chan-Hyun Youn</p>
+      <p><i>Journal of KIISE <b>2023</b>.</i></p>
+      <p>Maps between sound and image embeddings of the same category, without needing paired audio-visual data.</p>
+      <p class="links"><a href="https://doi.org/10.5626/JOK.2023.50.1.80">Paper</a></p>
+    </div>
+  </article>
+  </div>
+</section>
+
+<section id="projects">
+  <h2>Projects</h2>
+  <ul>
+    <li><b>Robotic Arm Manipulation for Complex Garment Reconstruction and Organization (2025 – present)</b><br><span class="soft">National Research Foundation of Korea</span><br>Generative and visuo-tactile methods for state estimation, registration, and organization of highly deformable garments.</li>
+    <li><b>AI Industry Convergence Project (2024)</b><br><span class="soft">Vdigm Corporation</span><br>Trained and demonstrated a neural network model on industry-supplied 3D garments.</li>
+    <li><b>Open eXtended Reality Project (2023)</b><br><span class="soft">Korea Institute of Science and Technology Information</span><br>Skinning-based clothing simulation driven by the user’s avatar, integrated into the team’s Unity project.</li>
+    <li><b>Real-time Virtual Garment Deformation Project (2021 – 2022)</b><br><span class="soft">NCSoft Corporation</span><br>A neural network-based, motion-driven simulator for loose-fit garments.</li>
+  </ul>
+</section>
+
+<section id="services">
+  <h2>Services</h2>
+  <ul class="tight">
+    <li>2024: Reviewer for IEEE Transactions on Visualization and Computer Graphics.</li>
+    <li>2023: <a href="https://lava.kaist.ac.kr/?p=7178">Tech Talk: Insights on Apparel &amp; Fashion with R3iLAB</a>, KAIST.</li>
+    <li>2023 – present: Student counselor, Graduate Student Peer Counseling Program, KAIST.</li>
+    <li>2022: Conference volunteer, Pacific Graphics.</li>
+  </ul>
+</section>
+
+</main>
+</body>
+</html>
