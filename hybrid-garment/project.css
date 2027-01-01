@@ -37,7 +37,7 @@ video+.cols{padding:0 11%}
 .slides::-webkit-scrollbar{display:none}
 .slide{flex:0 0 100%;scroll-snap-align:start;scroll-snap-stop:always}
 .slide video{aspect-ratio:1440/800;object-fit:contain}
-.arrow{position:absolute;top:42%;display:grid;place-content:center;width:42px;height:42px;border:1px solid var(--line);border-radius:50%;background:#fff;color:var(--ink);cursor:pointer}
+.arrow{position:absolute;top:38%;display:grid;place-content:center;width:42px;height:42px;border:1px solid var(--line);border-radius:50%;background:#fff;color:var(--ink);cursor:pointer}
 .arrow:hover{border-color:var(--accent);color:var(--accent)}
 .arrow svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .prev{left:0}

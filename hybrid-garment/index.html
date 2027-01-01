@@ -50,7 +50,7 @@ const LINKS = {
 <main class="wrap">
 
 <section class="teaser">
-  <div class="carousel" role="group" aria-label="Comparison videos">
+  <div class="carousel" role="group" aria-label="Dancing clips">
     <div class="slides">
       <div class="slide">
         <video src="media/dance-skirt.mp4" poster="media/dance-skirt.jpg" width="1440" height="774" muted loop playsinline tabindex="0" title="Click to pause or play" preload="none" aria-label="A dancing ruffled skirt: simulation, VirtualBones and our method side by side"></video>
@@ -60,6 +60,33 @@ const LINKS = {
         <video src="media/dance-dress.mp4" poster="media/dance-dress.jpg" width="1440" height="678" muted loop playsinline tabindex="0" title="Click to pause or play" preload="none" aria-label="A dancing short dress: simulation, VirtualBones and our method side by side"></video>
         <p class="cols"><span>Simulation (GT)</span><span>VirtualBones</span><b>Ours</b></p>
       </div>
+    </div>
+    <button type="button" class="arrow prev" aria-label="Previous video"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <button type="button" class="arrow next" aria-label="Next video"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+    <div class="tabs">
+      <button type="button">Ruffled skirt</button>
+      <button type="button">Short dress</button>
+    </div>
+  </div>
+  <p class="lead">Driven by body motion alone, our method keeps the folds and ruffles that regression smooths away.</p>
+</section>
+
+<section id="demo" data-if="demo">
+  <h2>Video</h2>
+  <div data-media="demo" data-note="Full demo video"></div>
+</section>
+
+<section>
+  <h2>Wrinkles and Folds</h2>
+  <img src="wrinkles.jpg" width="1920" height="906" alt="One frame of the skirt: the simulation and our result share long folds and sharp ruffles, VirtualBones has a flatter, bumpy surface">
+  <p class="cols"><span>Simulation (GT)</span><span>VirtualBones</span><b>Ours</b></p>
+  <p class="caption">The same frame from each method. Ours follows the long folds across the skirt and the ruffles along the hem.</p>
+</section>
+
+<section>
+  <h2>Dynamic Motion</h2>
+  <div class="carousel" role="group" aria-label="Jumping clips">
+    <div class="slides">
       <div class="slide">
         <video src="media/jump-skirt.mp4" poster="media/jump-skirt.jpg" width="1280" height="528" muted loop playsinline tabindex="0" title="Click to pause or play" preload="none" aria-label="Asymmetric skirt during a jump: simulation, HOOD and our method"></video>
         <p class="cols"><span>Simulation (GT)</span><span>HOOD</span><b>Ours</b></p>
@@ -75,28 +102,13 @@ const LINKS = {
     </div>
     <button type="button" class="arrow prev" aria-label="Previous video"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
     <button type="button" class="arrow next" aria-label="Next video"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+    <div class="tabs">
+      <button type="button">Ruffled skirt</button>
+      <button type="button">Pleated skirt</button>
+      <button type="button">Dress</button>
+    </div>
   </div>
-  <div class="tabs">
-    <button type="button">Dancing skirt</button>
-    <button type="button">Dancing dress</button>
-    <button type="button">Jumping skirt</button>
-    <button type="button">Jumping pleated skirt</button>
-    <button type="button">Jumping dress</button>
-  </div>
-  <p class="lead">Driven by body motion alone, our method keeps the folds and ruffles that regression smooths away.</p>
-  <p class="caption">Jumping clips are shown at half speed.</p>
-</section>
-
-<section id="demo" data-if="demo">
-  <h2>Video</h2>
-  <div data-media="demo" data-note="Full demo video"></div>
-</section>
-
-<section>
-  <h2>Wrinkles and Folds</h2>
-  <img src="wrinkles.jpg" width="1920" height="906" alt="One frame of the skirt: the simulation and our result share long folds and sharp ruffles, VirtualBones has a flatter, bumpy surface">
-  <p class="cols"><span>Simulation (GT)</span><span>VirtualBones</span><b>Ours</b></p>
-  <p class="caption">The same frame from each method. Ours follows the long folds across the skirt and the ruffles along the hem.</p>
+  <p class="caption">A jump throws the cloth far from the body. Shown at half speed.</p>
 </section>
 
 <section class="abstract">
